@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend-ajonjoli
+      dockerfile: Dockerfile
+    container_name: sesame_api
+    restart: always
+    volumes:
+      - ./backend-ajonjoli/best_resnet50.h5:/app/best_resnet50.h5
+    networks:
+      - internal_net
+
+  frontend:
+    build:
+      context: ./quality-analysis-dashboard
+      dockerfile: Dockerfile
+      args:
+        # Ajusta esto a tu dominio final
+        NEXT_PUBLIC_API_URL: https://ajonjoli.gaedet.com/api
+    container_name: sesame_web
+    restart: always
+    networks:
+      - internal_net
+
+  project_nginx:
+    image: nginx:alpine
+    container_name: sesame_nginx_gateway
+    restart: always
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - internal_net
+      - web-public
+    expose:
+      - "80"
+
+networks:
+  web-public:
+    external: true
+  internal_net:
+    driver: bridge
