@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.env
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# Large files (Optional: consider using Git LFS for these)
+*.h5
+*.pth
+*.pt
+*.onnx
+
+# IDEs
+.vscode/
+.idea/
+
+#Model AI
+best_resnet50.h5
